@@ -4,6 +4,8 @@ Daymark is a full-stack personal task manager for organizing daily work, managin
 
 ![Node.js 24 LTS](https://img.shields.io/badge/Node.js-24%20LTS-339933) ![React 19](https://img.shields.io/badge/React-19-087EA4) ![Express 5](https://img.shields.io/badge/Express-5-222222) ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-00684A)
 
+[![CI](https://github.com/imrahulwagh/daymark-task-manager/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/imrahulwagh/daymark-task-manager/actions/workflows/ci.yml)
+
 ![Daymark dashboard with task totals, weekly activity, and upcoming deadlines](docs/screenshots/dashboard.png)
 
 ## Key features
