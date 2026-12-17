@@ -1,0 +1,411 @@
+{
+  "info": {
+    "name": "Daymark API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "origin",
+      "value": "http://localhost:5173"
+    },
+    {
+      "key": "demoPassword",
+      "value": ""
+    },
+    {
+      "key": "newPassword",
+      "value": ""
+    },
+    {
+      "key": "taskId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /api/health",
+      "request": {
+        "method": "GET",
+        "description": "Health and database readiness",
+        "url": "{{baseUrl}}/api/health",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /api/auth/register",
+      "request": {
+        "method": "POST",
+        "description": "Create an account and set the session cookie",
+        "url": "{{baseUrl}}/api/auth/register",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "X-Daymark-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Person\",\n  \"email\": \"demo@example.test\",\n  \"password\": \"{{demoPassword}}\",\n  \"confirmPassword\": \"{{demoPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/auth/login",
+      "request": {
+        "method": "POST",
+        "description": "Set the session cookie",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "X-Daymark-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"demo@example.test\",\n  \"password\": \"{{demoPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /api/auth/logout",
+      "request": {
+        "method": "POST",
+        "description": "Revoke account sessions and clear the cookie",
+        "url": "{{baseUrl}}/api/auth/logout",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "X-Daymark-Request",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /api/auth/me",
+      "request": {
+        "method": "GET",
+        "description": "Read the current session",
+        "url": "{{baseUrl}}/api/auth/me",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/users/profile",
+      "request": {
+        "method": "GET",
+        "description": "Read the account",
+        "url": "{{baseUrl}}/api/users/profile",
+        "header": []
+      }
+    },
+    {
+      "name": "PATCH /api/users/profile",
+      "request": {
+        "method": "PATCH",
+        "description": "Update name/email. Include currentPassword for an email change",
+        "url": "{{baseUrl}}/api/users/profile",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "X-Daymark-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Person\",\n  \"email\": \"demo@example.test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/users/password",
+      "request": {
+        "method": "PATCH",
+        "description": "Change the password and rotate the session cookie",
+        "url": "{{baseUrl}}/api/users/password",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "X-Daymark-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currentPassword\": \"{{demoPassword}}\",\n  \"password\": \"{{newPassword}}\",\n  \"confirmPassword\": \"{{newPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /api/tasks",
+      "request": {
+        "method": "GET",
+        "description": "Search, filter, sort and paginate private tasks",
+        "url": "{{baseUrl}}/api/tasks",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /api/tasks",
+      "request": {
+        "method": "POST",
+        "description": "Create a private task",
+        "url": "{{baseUrl}}/api/tasks",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "X-Daymark-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Review the assignment\",\n  \"description\": \"Read the privacy requirements\",\n  \"priority\": \"high\",\n  \"dueDate\": null,\n  \"category\": \"Study\",\n  \"subtasks\": [\n    {\n      \"title\": \"Review ownership\",\n      \"completed\": false\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set('taskId', pm.response.json().task._id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/tasks/:id",
+      "request": {
+        "method": "GET",
+        "description": "Read a private task",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "PATCH /api/tasks/:id",
+      "request": {
+        "method": "PATCH",
+        "description": "Update editable fields",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "X-Daymark-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Review the project\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/tasks/:id",
+      "request": {
+        "method": "DELETE",
+        "description": "Soft-delete a task and return the Undo deadline",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "X-Daymark-Request",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH /api/tasks/:id/complete",
+      "request": {
+        "method": "PATCH",
+        "description": "Complete a task",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}/complete",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "X-Daymark-Request",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH /api/tasks/:id/reopen",
+      "request": {
+        "method": "PATCH",
+        "description": "Reopen a task",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}/reopen",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "X-Daymark-Request",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH /api/tasks/:id/my-day",
+      "request": {
+        "method": "PATCH",
+        "description": "Select or deselect today in the supplied timezone",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}/my-day",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "X-Daymark-Request",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"selected\": true,\n  \"tz\": \"Asia/Kolkata\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/tasks/:id/restore",
+      "request": {
+        "method": "PATCH",
+        "description": "Restore a task within 30 seconds",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}/restore",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "{{origin}}"
+          },
+          {
+            "key": "X-Daymark-Request",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /api/tasks/export",
+      "request": {
+        "method": "GET",
+        "description": "Download private tasks as escaped UTF-8 CSV",
+        "url": "{{baseUrl}}/api/tasks/export",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/dashboard/stats",
+      "request": {
+        "method": "GET",
+        "description": "Read dashboard and analytics. Supply both from and to for calendar counts",
+        "url": "{{baseUrl}}/api/dashboard/stats",
+        "header": []
+      }
+    }
+  ]
+}
