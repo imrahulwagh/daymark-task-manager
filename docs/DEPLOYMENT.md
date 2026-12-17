@@ -38,7 +38,7 @@ You can create the Atlas cluster and database user first, then add Render's outb
 ## 3. Create the Vercel frontend
 
 1. Import the same GitHub repository into a Vercel **Hobby** project. Keep the repository root as the **Root Directory**, choose **Vite**, and use Node 24. The checked-in [Vercel configuration](../vercel.json) installs with `npm ci --include=dev`, builds with `npm run build`, and publishes `client/dist`.
-2. Compare the first rewrite destination with the actual Render URL. The repository uses `https://daymark-api.onrender.com` as the initial hostname. If Render gives the service a different hostname, replace only that origin in [vercel.json](../vercel.json), keep the `/api/:path*` suffix, commit, and push. Keep the SPA fallback after the API rewrite.
+2. Compare the first rewrite destination with the actual Render URL. The repository uses `https://daymark-api-st5x.onrender.com` as the backend hostname. If Render gives the service a different hostname, replace only that origin in [vercel.json](../vercel.json), keep the `/api/:path*` suffix, commit, and push. Keep the SPA fallback after the API rewrite.
 3. Keep `VITE_API_BASE` unset or set it to `/api`. Store `MONGO_URI` and `JWT_SECRET` on Render only. Once Vercel assigns the stable Production hostname, set Render's `APP_ORIGIN` to that exact origin and redeploy the API if it changed.
 4. Verify the Render health URL and the Vercel site's `/api/health`. Both must return the ready JSON. Use Vercel's Production URL when testing authentication.
 

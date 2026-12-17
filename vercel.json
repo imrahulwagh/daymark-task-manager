@@ -7,7 +7,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://daymark-api.onrender.com/api/:path*"
+      "destination": "https://daymark-api-st5x.onrender.com/api/:path*"
     },
     {
       "source": "/((?!api/|assets/).*)",
