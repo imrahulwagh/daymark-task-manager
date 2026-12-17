@@ -1,0 +1,33 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+
+# Local data and test artifacts
+*.db
+*.db-*
+*.sqlite*
+*.wt
+mongod.lock
+WiredTiger*
+mongodb-data/
+test-results/
+playwright-report/
+tmp/
+temp/
+
+# Private credentials and preparation
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.npmrc
+credentials.json
+service-account*.json
+/private-notes/
+/GetFly*.pdf

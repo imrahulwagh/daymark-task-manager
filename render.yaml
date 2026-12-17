@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: daymark-api
+    runtime: node
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run start -w server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: APP_ORIGIN
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"
